@@ -1,16 +1,15 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import Nav from "@/components/nav.astro";
+import Page from "@/layouts/Page.astro";
 import Home from "@/components/home.astro";
-import Projects from "@/components/projects.astro";
 import Contact from "@/components/contact.astro";
-import Footer from "@/components/footer.astro";
+import { SITE } from "@/config/site";
 ---
-
-<Layout title="Your name">
-  <Nav />
-  <Home />
-  <Projects />
-  <Contact />
-  <Footer />
-</Layout>
+<Page
+  title={SITE.role.en}
+  description="Eduardo Luján Pérez — Software Architect and Technical Leader with 16+ years designing and modernising distributed backend systems in Java, Spring Boot and Kafka for fintech platforms."
+  lang="en"
+  path="/"
+>
+  <Home lang="en" />
+  <Contact lang="en" />
+</Page>

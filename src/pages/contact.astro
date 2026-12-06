@@ -1,0 +1,24 @@
+---
+import Page from "@/layouts/Page.astro";
+import { SITE } from "@/config/site";
+import { localizePath } from "@/i18n/utils";
+const lang = "en" as const;
+---
+<Page title="Contact" description={`Contact ${SITE.name} — software architecture, distributed systems and technical leadership.`} lang={lang} path="/contact">
+  <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">Contact</p>
+  <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">Let's talk architecture</h1>
+  <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+    The fastest way to reach me is email or LinkedIn. I read both.
+  </p>
+
+  <ul class="mt-10 grid gap-3 sm:grid-cols-2">
+    <li><a href={`mailto:${SITE.email}`} class="flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/40"><span class="text-xs text-muted">Email</span><span class="mt-1 text-sm text-ink">{SITE.email}</span></a></li>
+    <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/40"><span class="text-xs text-muted">LinkedIn</span><span class="mt-1 text-sm text-ink">/in/eduardolujan</span></a></li>
+    <li><a href={SITE.github} target="_blank" rel="noopener noreferrer" class="flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/40"><span class="text-xs text-muted">GitHub</span><span class="mt-1 text-sm text-ink">@eduardolujan</span></a></li>
+    <li><a href={localizePath("/resume", lang)} class="flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/40"><span class="text-xs text-muted">Résumé</span><span class="mt-1 text-sm text-ink">Experience, skills and education</span></a></li>
+  </ul>
+
+  <p class="mt-10 max-w-2xl text-xs leading-relaxed text-muted">
+    No phone number and no postal address are published here. For private matters, email first.
+  </p>
+</Page>

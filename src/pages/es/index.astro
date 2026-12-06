@@ -1,0 +1,15 @@
+---
+import Page from "@/layouts/Page.astro";
+import Home from "@/components/home.astro";
+import Contact from "@/components/contact.astro";
+import { SITE } from "@/config/site";
+---
+<Page
+  title={SITE.role.es}
+  description="Eduardo Luján Pérez — Arquitecto de Software y Líder Técnico con más de 16 años diseñando y modernizando sistemas backend distribuidos en Java, Spring Boot y Kafka para plataformas fintech."
+  lang="es"
+  path="/es/"
+>
+  <Home lang="es" />
+  <Contact lang="es" />
+</Page>

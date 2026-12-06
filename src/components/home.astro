@@ -1,123 +1,95 @@
 ---
-import LetterGlitch from "../React/LetterGlitch.tsx";
-import LogoWall from "../components/logoWall.astro";
-import SkillsList from "../React/SkillsList.tsx";
+import { SITE } from "@/config/site";
+import { focusAreas } from "@/data/projects";
+import { skillGroups } from "@/data/skills";
+import { getPosts, formatDate } from "@/lib/posts";
+import { localizePath, t } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+import Projects from "./projects.astro";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const tr = t(lang);
+const posts = (await getPosts(lang)).slice(0, 3);
+const stack = [...new Set(skillGroups.flatMap((g) => g.items))].slice(0, 16);
+
+const copy = {
+  en: {
+    lead: "I design and modernise backend platforms where correctness, scalability and change are the default constraints — 16+ years across fintech, payments and education platforms in the US and Latin America.",
+    facts: ["16+ years in backend engineering", "Java 8 → 21", "Multi-country fintech platforms"],
+    focusKicker: tr("home.focus"),
+  },
+  es: {
+    lead: "Diseño y modernizo plataformas backend donde la correctitud, la escalabilidad y el cambio son restricciones por defecto — más de 16 años en fintech, pagos y educación en EE.UU. y Latinoamérica.",
+    facts: ["16+ años en ingeniería backend", "Java 8 → 21", "Plataformas fintech multimercado"],
+    focusKicker: tr("home.focus"),
+  },
+};
+const c = copy[lang];
 ---
+<section class="pt-6 md:pt-10">
+  <p class="text-sm font-medium uppercase tracking-[0.18em] text-accent">{tr("home.eyebrow")}</p>
+  <h1 class="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-ink md:text-6xl">
+    {SITE.name}
+  </h1>
+  <p class="mt-4 max-w-3xl text-xl leading-snug text-ink/90 md:text-3xl">{SITE.slogan[lang]}</p>
+  <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">{c.lead}</p>
 
-<section class="text-[var(--white)] mt-12 md:mt-0" id="home">
-  <div class="max-w-5xl mx-auto space-y-8 md:py-36 pb-14">
-    <div class="text-left space-y-4">
-      <p class="text-md md:text-lg text-[var(--white-icon)] shiny-white">
-        Hi, I'm Your Name
-      </p>
-      <div
-        class="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-8 md:gap-4"
-      >
-        <h1
-          class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
-        >
-          Software <br /> Developer
-        </h1>
-        <p class="text-md md:text-2xl text-[var(--white-icon)]">
-          Transforming ideas into interactive and seamless digital experiences
-          with cutting-edge <span class="text-[var(--sec)] shiny-sec"
-            >frontend</span
-          > development.
-        </p>
-      </div>
-      <div class="flex justify-start gap-2 pt-3 md:pt-6">
-        <a
-          target="_blank"
-          href="https://github.com"
-          aria-label="GitHub"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            class="size-8"
-          >
-            <path
-              d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"
-            ></path>
-          </svg>
-        </a>
-        <a
-          target="_blank"
-          href="https://linkedin.com"
-          aria-label="LinkedIn"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            class="size-8"
-          >
-            <path
-              d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"
-            ></path>
-          </svg>
-        </a>
-        <a
-          target="_blank"
-          href="mailto:hello@example.com"
-          aria-label="Email"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="2.1em"
-            height="2.1em"
-            viewBox="0 0 24 24"
-          >
-            <path
-              fill="currentColor"
-              d="m18.73 5.41l-1.28 1L12 10.46L6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64"
-            ></path>
-          </svg>
-        </a>
-      </div>
-    </div>
+  <div class="mt-8 flex flex-wrap items-center gap-3">
+    <a href={localizePath("/resume", lang)} class="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-90">{tr("home.cta")}</a>
+    <a href={localizePath("/projects", lang)} class="rounded-lg border border-line px-4 py-2.5 text-sm text-ink transition-colors hover:border-accent hover:text-accent">{tr("home.ctaProjects")}</a>
+    <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-line p-2.5 text-muted transition-colors hover:border-accent hover:text-accent" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d="M12.001 2C6.476 2 2.001 6.475 2.001 12c0 4.425 2.862 8.162 6.837 9.487.5.088.688-.212.688-.475 0-.237-.012-1.025-.012-1.862-2.513.462-3.163-.613-3.363-1.175-.112-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.337 1.087 2.912.825.087-.65.35-1.088.638-1.338-2.226-.25-4.551-1.113-4.551-4.938 0-1.087.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.025a9.2 9.2 0 0 1 2.5-.337c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.025 2.75-1.025.55 1.375.2 2.4.1 2.65.638.7 1.025 1.588 1.025 2.688 0 3.837-2.338 4.687-4.562 4.937.362.313.675.913.675 1.85 0 1.338-.013 2.413-.013 2.75 0 .263.188.575.688.487a10 10 0 0 0 6.2-9.487C22.001 6.475 17.526 2 12.001 2Z"/></svg>
+    </a>
+    <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-line p-2.5 text-muted transition-colors hover:border-accent hover:text-accent" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d="M18.336 18.339h-2.665v-4.177c0-.996-.02-2.278-1.389-2.278-1.39 0-1.602 1.084-1.602 2.204v4.251h-2.665V9.75h2.56v1.171h.035c.358-.675 1.228-1.387 2.527-1.387 2.7 0 3.2 1.777 3.2 4.091v4.714ZM7.004 8.575a1.545 1.545 0 1 1 0-3.09 1.545 1.545 0 0 1 0 3.09Zm1.336 9.764H5.667V9.75H8.34v8.589ZM19.67 3H4.329C3.595 3 3 3.58 3 4.297v15.406C3 20.42 3.595 21 4.329 21H19.67C20.401 21 21 20.42 21 19.703V4.297C21 3.58 20.401 3 19.67 3Z"/></svg>
+    </a>
+    <a href={`mailto:${SITE.email}`} class="rounded-lg border border-line p-2.5 text-muted transition-colors hover:border-accent hover:text-accent" aria-label={tr("common.email")}>
+      <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d="m18.73 5.41-1.28 1L12 10.46 6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64"/></svg>
+    </a>
+  </div>
 
-    <LogoWall />
+  <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 font-mono text-xs text-muted">
+    {c.facts.map((f) => <li>{f}</li>)}
+  </ul>
+</section>
 
-    <div class="flex flex-col lg:flex-row items-center gap-8">
-      <SkillsList client:load />
-      <div
-        class="flex justify-center md:w-full md:h-[292px] size-[290px] pt-3 md:pt-9 md:ml-16"
-      >
-        <LetterGlitch
-          client:load
-          glitchColors={["#5e4491", "#A476FF", "#241a38"]}
-          glitchSpeed={33}
-          centerVignette={false}
-          outerVignette={true}
-          smooth={true}
-        />
-      </div>
-    </div>
+<section class="mt-20">
+  <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">{c.focusKicker}</h2>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {focusAreas[lang].map((area) => (
+      <article class="rounded-xl border border-line bg-surface p-5 transition-colors hover:border-line/80 hover:bg-elevated">
+        <h3 class="text-base font-medium text-ink">{area.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{area.body}</p>
+      </article>
+    ))}
   </div>
 </section>
 
-<style is:global>
-  .shiny-sec {
-    background: linear-gradient(135deg, #a476ff 25%, #eee5ff 50%, #a476ff 75%);
-    background-size: 400% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shine 3s linear infinite;
-  }
+<section class="mt-16">
+  <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-muted">{lang === "es" ? "Stack verificado" : "Verified stack"}</h2>
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {stack.map((s) => <li class="rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-xs text-muted">{s}</li>)}
+  </ul>
+</section>
 
-  @keyframes shine {
-    0% {
-      background-position: 100% 50%;
-    }
-    30%,
-    70% {
-      background-position: 0% 50%;
-    }
-  }
-</style>
+<Projects lang={lang} limit={3} />
+
+{posts.length > 0 && (
+  <section class="mt-20 border-t border-line pt-10">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">{tr("home.writing")}</h2>
+      <a href={localizePath("/blog", lang)} class="text-xs text-muted underline hover:text-accent">{tr("common.viewPosts")}</a>
+    </div>
+    <ul class="mt-6 divide-y divide-line">
+      {posts.map((post) => (
+        <li class="py-4">
+          <a href={localizePath(`/blog/${post.id.replace(/^(en|es)\//, "")}`, lang)} class="group flex flex-col gap-1">
+            <span class="text-base text-ink group-hover:text-accent">{post.data.title}</span>
+            <span class="text-xs text-muted">{formatDate(post.data.pubDate, lang)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,17 @@
+---
+import Page from "@/layouts/Page.astro";
+import Projects from "@/components/projects.astro";
+import { SITE } from "@/config/site";
+const lang = "es" as const;
+---
+<Page title="Proyectos" description={`${SITE.name} — referencias de arquitectura open source: 2PC, 3PC, TCC, arquitectura hexagonal y sistemas distribuidos.`} lang={lang} path="/es/projects">
+  <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">Proyectos</p>
+  <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">Referencias de arquitectura ejecutables</h1>
+  <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+    Repositorios públicos donde una afirmación sobre sistemas distribuidos se puede ejecutar, romper y estudiar. El trabajo para empleadores se queda en privado.
+  </p>
+  <Projects lang={lang} />
+  <p class="mt-8 text-xs leading-relaxed text-muted">
+    Más experimentos y katas en <a class="text-accent underline" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
+  </p>
+</Page>

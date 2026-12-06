@@ -1,0 +1,74 @@
+---
+import Page from "@/layouts/Page.astro";
+import { profile } from "@/data/content";
+import { roles } from "@/data/experience";
+import { skillGroups } from "@/data/skills";
+import { SITE } from "@/config/site";
+import { t } from "@/i18n/utils";
+const lang = "es" as const;
+const tr = t(lang);
+---
+<Page title="CV" description={`${SITE.name} — CV: más de 16 años en arquitectura backend Java, sistemas distribuidos y liderazgo técnico.`} lang={lang} path="/es/resume">
+  <div class="mx-auto max-w-3xl">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">CV</p>
+        <h1 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{SITE.name}</h1>
+        <p class="mt-1 text-sm text-muted">{SITE.role[lang]} · {SITE.location[lang]}</p>
+        <p class="mt-1 font-mono text-xs text-muted">{SITE.email} · {SITE.linkedin.replace("https://www.", "")} · {SITE.github.replace("https://", "")}</p>
+      </div>
+      <button type="button" onclick="window.print()" class="no-print rounded-lg border border-line px-3 py-2 text-xs text-ink transition-colors hover:border-accent hover:text-accent">{tr("common.print")}</button>
+    </div>
+
+    <section class="mt-8 border-t border-line pt-6">
+      <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Resumen</h2>
+      <p class="mt-3 text-sm leading-relaxed text-muted">{profile.summary[lang]}</p>
+    </section>
+
+    <section class="mt-8 border-t border-line pt-6">
+      <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Experiencia</h2>
+      <div class="mt-4 space-y-6">
+        {roles.map((role) => (
+          <article class="print-card">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-medium text-ink">{role.company} — <span class="text-muted">{role.title[lang]}</span></h3>
+              <span class="font-mono text-xs text-muted">{role.period}</span>
+            </div>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{role.summary[lang]}</p>
+            <ul class="mt-2 space-y-1">
+              {role.highlights[lang].slice(0, 3).map((h) => <li class="text-sm leading-relaxed text-muted">• {h}</li>)}
+            </ul>
+            <p class="mt-2 font-mono text-[11px] text-muted">{role.stack.join(" · ")}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-8 border-t border-line pt-6">
+      <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Conocimientos técnicos</h2>
+      <dl class="mt-4 space-y-2">
+        {skillGroups.map((g) => (
+          <div class="grid gap-1 text-sm sm:grid-cols-[180px_1fr]">
+            <dt class="text-ink">{g.title[lang]}</dt>
+            <dd class="text-muted">{g.items.join(" · ")}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
+      <div>
+        <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Educación</h2>
+        {profile.education.map((e) => (
+          <p class="mt-2 text-sm text-muted"><span class="text-ink">{e.degree[lang]}</span> — {e.org}, {e.period}</p>
+        ))}
+      </div>
+      <div>
+        <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Idiomas</h2>
+        <ul class="mt-2 space-y-1 text-sm text-muted">
+          {profile.languages.map((l) => <li><span class="text-ink">{l.name[lang]}</span> — {l.level[lang]}</li>)}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Page>

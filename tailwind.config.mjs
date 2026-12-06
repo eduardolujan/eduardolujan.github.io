@@ -1,26 +1,22 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
+  content: ["./src/**/*.{astro,html,md,mdx,ts,tsx}"],
   theme: {
     extend: {
-      keyframes: {
-        scaleAnim: {
-          '0%': { transform: 'scale(1)' },
-          '50%': { transform: 'scale(1.1)' },
-          '100%': { transform: 'scale(1)' },
-        },
-        'heart-pulse': {
-          '0%': { transform: 'scale(1)' },
-          '25%': { transform: 'scale(1.1)' },
-          '50%': { transform: 'scale(1)' },
-          '75%': { transform: 'scale(1.06)' },
-          '100%': { transform: 'scale(1)' },
-        },
+      colors: {
+        bg: "#000000",
+        surface: "#0A0A0A",
+        elevated: "#111111",
+        line: "#262626",
+        ink: "#FAFAFA",
+        muted: "#A1A1AA",
+        accent: "#10B981",
       },
-      animation: {
-        scale: 'scaleAnim 300ms ease-in-out',
-        'heart-pulse': 'heart-pulse 0.6s ease-in-out',
+      fontFamily: {
+        sans: ["Montserrat Variable", "-apple-system", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
+      maxWidth: { prose: "68ch" },
     },
   },
   plugins: [],

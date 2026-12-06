@@ -1,0 +1,45 @@
+---
+import Page from "@/layouts/Page.astro";
+import { profile } from "@/data/content";
+import { principles } from "@/data/skills";
+import { SITE } from "@/config/site";
+import { localizePath } from "@/i18n/utils";
+const lang = "es" as const;
+---
+<Page title="Sobre mí" description={`${SITE.name} — filosofía de ingeniería, principios de arquitectura y enfoque de liderazgo técnico.`} lang={lang} path="/es/about">
+  <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">Sobre mí</p>
+  <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">Arquitectura con consecuencias</h1>
+
+  <div class="mt-8 max-w-prose space-y-5 text-base leading-relaxed text-muted md:text-lg">
+    {profile.bio[lang].map((p) => <p>{p}</p>)}
+  </div>
+
+  <section class="mt-16">
+    <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Principios</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {principles[lang].map((p, i) => (
+        <article class="rounded-xl border border-line bg-surface p-5">
+          <p class="font-mono text-xs text-muted">0{i + 1}</p>
+          <h3 class="mt-2 text-base font-medium text-ink">{p.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-16 grid gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Liderazgo técnico</h2>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+        {profile.leadership[lang].map((item) => <li class="flex gap-3"><span class="text-accent">—</span>{item}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Evolución de carrera</h2>
+      <p class="mt-4 text-sm leading-relaxed text-muted">
+        De facturación electrónica y logística en 2009 a arquitectura fintech y liderazgo técnico hoy. La línea de tiempo completa está en la página de experiencia.
+      </p>
+      <a href={localizePath("/experience", lang)} class="mt-4 inline-block text-sm text-accent underline">Ver la línea de tiempo →</a>
+    </div>
+  </section>
+</Page>

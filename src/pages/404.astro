@@ -1,0 +1,16 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+---
+<Layout title="Page not found" description="The page you are looking for does not exist or has moved. Return to the home page to keep exploring the site." lang="en" path="/404" noindex>
+  <Nav lang="en" path="/404" langHref="/es/" />
+  <main class="mx-auto flex min-h-[70vh] max-w-2xl flex-col justify-center px-6">
+    <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">404</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">Page not found</h1>
+    <p class="mt-3 text-base text-muted">The page you are looking for does not exist or has moved.</p>
+    <div class="mt-8 flex gap-3">
+      <a href="/" class="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-black">Back to home</a>
+      <a href="/es/" class="rounded-lg border border-line px-4 py-2.5 text-sm text-ink" hreflang="es">Español</a>
+    </div>
+  </main>
+</Layout>

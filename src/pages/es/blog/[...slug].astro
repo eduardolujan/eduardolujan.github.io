@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import PostLayout from "@/layouts/Post.astro";
+import { getPosts, relatedPosts } from "@/lib/posts";
+import type { Lang } from "@/i18n/ui";
+
+const lang: Lang = "es";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts("es");
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/^es\//, "") },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const posts = await getPosts(lang);
+const related = relatedPosts(posts, post);
+const path = `/es/blog/${post.id.replace(/^es\//, "")}`;
+---
+<PostLayout post={post} headings={headings} related={related} lang={lang} path={path}>
+  <Content />
+</PostLayout>

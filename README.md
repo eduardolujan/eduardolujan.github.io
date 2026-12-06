@@ -1,108 +1,91 @@
-# Dark minimal
-> Highly customizable and performant portfolio template built with Astro, React, and Tailwind CSS.
+# eduardolujan.github.io
 
-<img width="1920" height="1080" alt="astro-portfolio" src="https://github.com/user-attachments/assets/0df80067-5fe2-4c24-90c4-4eb28e1a7508" />
+Personal branding site for **Eduardo Luján Pérez** — Software Architect & Technical Leader.
 
-![Deploy Status](https://img.shields.io/badge/Deploy-Vercel-black?style=flat&logo=vercel)
-[![Built with Astro](https://astro.badg.es/v2/built-with-astro/tiny.svg)](https://astro.build)
+Built with Astro + TypeScript + Tailwind CSS, statically generated and deployed to GitHub Pages from `main`.
 
----
+## Stack
 
-[Demo](https://darkminimal.vercel.app) | [Astro Themes](https://astro.build/themes/details/darkminimal/) | [ReactBits Showcase](https://www.reactbits.dev/showcase) 
+- Astro 7 (static output, zero server)
+- Tailwind CSS 3
+- Astro Content Collections (Markdown/MDX) + Shiki highlighting
+- `@astrojs/sitemap`, `@astrojs/rss`
+- Mermaid diagrams, loaded on demand only on articles that use them
+- GitHub Actions → GitHub Pages
 
-## **Features**
-- **Blazing fast performance** powered by Astro
-- **Beautifully styled** with Tailwind CSS
-- **Spotify integration** for showcasing your favorite album
-- **Working contact form** powered by Formspree
-- **Interactive UI** including the `<LetterGlitch />` component from [ReactBits.dev](https://www.reactbits.dev/)
+## Local development
 
-## **Stack**  
-### **Frontend**  
-![Astro](https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+Requires Node 20+ (developed on Node 24).
 
-### **Tools**  
-![Figma](https://img.shields.io/badge/Figma-F24E1E?logo=figma&logoColor=white)
-![Prettier](https://img.shields.io/badge/Prettier-F7B93E?logo=prettier&logoColor=black)
-![Canva](https://img.shields.io/badge/Canva-c900c3?logo=canva&logoColor=white)
-
-## **Configuration Guides**
-
-### **Show your favorite Spotify album (or your own)** ![Spotify](https://img.shields.io/badge/Spotify-06cc1a?logo=spotify&logoColor=white)
-1. Choose your Spotify album
-2. Access the share options
-3. Select 'copy embed code'
-```html
-<iframe src="https://open.spotify.com/embed/album/YOUR_ALBUM_ID_HERE" style="border-radius:12px border:0;" class="w-full h-40" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-```
-4. Insert the embed code on `src/Components/footer.astro`
-
-### **Set up contact form (Formspree)** ![Formspree](https://img.shields.io/badge/Formspree-E21A28?logo=formspree&logoColor=white)
-1. Create an account on [Formspree](https://formspree.io/)
-2. Create a new project/form and copy your form endpoint URL (it looks like `https://formspree.io/f/your_id`)
-3. Open the `src/Components/contact.astro` file
-4. Replace the `action` attribute in the `<form>` tag with your endpoint URL:
-```html
-<form action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
-```
-
-## **Customization Checklist**
-Before deploying your own instance, make sure to update these placeholder values with your real information:
-- **`src/layouts/Layout.astro`**: Update `title`, `description`, `canonical` URL, `og` tags, and the JSON-LD schema with your own details.
-- **`src/components/home.astro`**: Change the greeting "Your Name" and update the GitHub, LinkedIn, and email URLs.
-- **`src/components/projects.astro`**: Replace the generic projects (Project One, etc.) with your own, including titles, descriptions and links.
-- **`src/components/footer.astro`**: Update the social links, change the Spotify iframe to your playlist, and update the copyright name.
-
-## **Customization**
-To make this portfolio your own, you can edit the following files:
-- **Global Settings:** Update metadata and title in `src/layouts/Layout.astro`.
-- **Content:** Modify the text, links, and details inside the components in `src/Components/` (e.g., `home.astro`, `projects.astro`, `contact.astro`).
-- **Styling:** The design uses Tailwind CSS. You can adjust the theme configuration in `tailwind.config.mjs` and custom styles if needed.
-
-## **Project structure**
-```text
-public/
-└── svg/
-src/
-├── Components/
-|    ├── contact.astro
-|    ├── footer.astro
-|    ├── home.astro
-|    ├── logoWall.astro
-|    ├── nav.astro
-|    └── projects.astro
-├── layouts/
-|    └── Layout.astro
-├── React/
-|    ├── LetterGlitch.tsx
-|    ├── LikeButton.tsx
-|    └── SkillsList.tsx
-└── pages/
-     └── index.astro
-```
-
-## **Local configuration** 
-
-### Prerequisites
-- **Node.js** (v18 or higher recommended)
-- **npm** or **pnpm**
-
-1. Clone the repo:  
 ```bash
-git clone https://github.com/Gothsec/dark-minimal
-```
-2. Install dependencies:
-```bash  
-npm install
-```
-3. Start the development server:
-```bash  
-npm run dev
+npm ci
+npm run dev        # http://localhost:4321
+npm run check      # astro check (types + templates)
+npm run build      # check + production build into dist/
+npm test           # smoke tests against dist/
 ```
 
-## **Deployment**
-This project is built with Astro and can be easily deployed to Vercel, Netlify, or GitHub Pages. For the easiest setup, push your repository to GitHub and import it directly into [Vercel](https://vercel.com/) or [Netlify](https://www.netlify.com/).
- 
-> This project is licensed under the [MIT License](https://opensource.org/licenses/mit). 
+## Structure
+
+```
+src/
+├── config/site.ts        # name, role, contact links, navigation
+├── i18n/                 # EN/ES dictionary + path helpers
+├── data/                 # verified professional content (experience, skills, projects)
+├── content/blog/{en,es}/ # Markdown articles per locale
+├── layouts/              # Layout (SEO), Page (nav/footer), Post (article)
+├── components/           # home, projects, contact, nav, footer, blog components
+└── pages/                # EN routes at /, ES routes under /es/
+```
+
+## Publishing an article
+
+1. Create `src/content/blog/en/my-slug.md` (and optionally `src/content/blog/es/my-slug.md`).
+2. Frontmatter:
+
+```yaml
+---
+title: "Where the boundary goes"
+description: "One or two sentences used for SEO and cards."
+pubDate: 2026-12-01
+updatedDate: 2026-12-05   # optional
+lang: en                  # en | es
+tags: ["Software Architecture", "Kafka"]
+draft: false              # true = never published
+---
+```
+
+3. Use `##` / `###` headings to build the table of contents automatically.
+4. Fence a `mermaid` block for architecture diagrams — it renders client-side, only on that page.
+5. `npm run build && npm test`, commit and push. CI deploys automatically.
+
+Drafts (`draft: true`) are excluded from production and from RSS. Set `PUBLIC_SHOW_DRAFTS=true`
+with `npm run build` to preview them locally.
+
+## Updating the résumé
+
+- Professional content: `src/data/experience.ts`, `src/data/skills.ts`, `src/data/content.ts`.
+- The printable résumé lives at `/resume` and `/es/resume` (uses the browser's Print → Save as PDF).
+- A downloadable public PDF is intentionally not shipped until a sanitised version is approved.
+
+## Domain and deployment
+
+Two files hold the canonical origin:
+
+- `astro.config.mjs` → `site`
+- `src/config/site.ts` → `SITE.url`
+
+Change both when the custom domain is approved, then rebuild.
+
+Deployment: `.github/workflows/deploy.yml` builds, type-checks, runs smoke tests and publishes
+`dist/` to GitHub Pages. `ci.yml` runs the same checks on pull requests. A failing build never deploys.
+
+## Rollback
+
+- Site content: `git revert <commit> && git push`.
+- DNS: restore the records from the private backup taken before any change (MX/SPF/DKIM/DMARC were preserved).
+
+## Attribution
+
+Design based on [Darkminimal](https://github.com/Gothsec/dark-minimal) by Andres Hernandez, MIT License.
+The original MIT copyright notice is preserved in `LICENSE`.

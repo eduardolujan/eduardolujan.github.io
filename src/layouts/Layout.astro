@@ -1,131 +1,102 @@
 ---
+import "../styles/global.css";
+import { SITE } from "@/config/site";
+import { alternatePath } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
 interface Props {
   title: string;
+  description: string;
+  lang: Lang;
+  path: string;
+  type?: "website" | "article" | "profile";
+  image?: string;
+  jsonLd?: Record<string, unknown> | null;
+  noindex?: boolean;
 }
 
-const { title } = Astro.props;
----
+const {
+  title,
+  description,
+  lang,
+  path,
+  type = "website",
+  image = SITE.ogImage,
+  jsonLd = null,
+  noindex = false,
+} = Astro.props;
 
+const canonical = new URL(path, SITE.url).href;
+const altLocale = lang === "en" ? "es" : "en";
+const altUrl = new URL(alternatePath(path, lang), SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+const fullTitle = `${title} | ${SITE.name}`;
+const role = SITE.role[lang];
+
+const person = {
+  "@type": "Person",
+  "@id": `${SITE.url}/#person`,
+  name: SITE.name,
+  url: SITE.url,
+  image: ogImage,
+  jobTitle: role,
+  description,
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.github, SITE.linkedin],
+  knowsAbout: [
+    "Software Architecture",
+    "Distributed Systems",
+    "Java",
+    "Spring Boot",
+    "Apache Kafka",
+    "Domain-Driven Design",
+    "Event-Driven Architecture",
+    "Cloud Architecture",
+    "Technical Leadership",
+    "Fintech Engineering",
+  ],
+};
+
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [person, ...(jsonLd ? [jsonLd] : [])],
+};
+---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <title>{title} | Portfolio</title>
-    <meta
-      name="description"
-      content="Your Name - Software Developer building interactive and seamless digital experiences with cutting-edge frontend development."
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href="https://darkminimal.vercel.app/" />
 
-    <link
-      rel="preload"
-      href="/fonts/montserrat-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
+    {!noindex && <link rel="alternate" hreflang="en" href={lang === "en" ? canonical : altUrl} />}
+    {!noindex && <link rel="alternate" hreflang="es" href={lang === "es" ? canonical : altUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(path, SITE.url).href} />}
 
-    <meta
-      property="og:title"
-      content="Your Name | Software Developer"
-    />
-    <meta
-      property="og:description"
-      content="Portfolio of Your Name, Software Developer specializing in frontend and interactive experiences."
-    />
-    <meta
-      property="og:image"
-      content="https://darkminimal.vercel.app/og.image.png"
-    />
-    <meta property="og:url" content="https://darkminimal.vercel.app" />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:site_name"
-      content="Your Name Portfolio"
-    />
+    <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Blog (${lang.toUpperCase()})`} href={lang === "es" ? "/es/rss.xml" : "/rss.xml"} />
 
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Your Name",
-        "alternateName": "Your Name",
-        "url": "https://darkminimal.vercel.app",
-        "image": "https://darkminimal.vercel.app/og.image.png",
-        "sameAs": [
-          "https://github.com",
-          "https://linkedin.com"
-        ],
-        "jobTitle": "Software Developer",
-        "description": "Software Developer building interactive and seamless digital experiences."
-      }
-    </script>
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+    <meta property="og:locale:alternate" content={altLocale === "es" ? "es_ES" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#000000" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
-  <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
+  <body class="bg-bg text-ink antialiased">
     <slot />
   </body>
 </html>
-
-<style is:global>
-  @font-face {
-    font-family: "Montserrat Variable";
-    src: url("/fonts/montserrat-latin-wght-normal.woff2")
-      format("woff2-variations");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  :root {
-    --background: #101010;
-    --sec: #a476ff;
-    --white: #dfdfdf;
-    --white-icon: #f3f3f398;
-    --white-icon-tr: #f3f3f310;
-  }
-
-  * {
-    font-family:
-      "Montserrat Variable",
-      -apple-system,
-      system-ui,
-      sans-serif;
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-  }
-
-  *::selection {
-    background-color: var(--sec);
-    color: var(--background);
-  }
-
-  /* Scrollbar styles */
-
-  ::-webkit-scrollbar {
-    width: 15px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--container);
-    border-radius: 30px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--background);
-    border-radius: 10px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--pink);
-  }
-
-  /* Scrollbar styles for Firefox */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) var(--container);
-  }
-</style>

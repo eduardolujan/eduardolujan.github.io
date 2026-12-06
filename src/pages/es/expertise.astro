@@ -1,0 +1,31 @@
+---
+import Page from "@/layouts/Page.astro";
+import { skillGroups, domains } from "@/data/skills";
+import { SITE } from "@/config/site";
+const lang = "es" as const;
+---
+<Page title="Conocimientos técnicos" description={`${SITE.name} — arquitectura, sistemas distribuidos, JVM, mensajería, datos, testing y cloud.`} lang={lang} path="/es/expertise">
+  <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">Conocimientos</p>
+  <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">Las herramientas son lo fácil</h1>
+  <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+    Una vista categorizada de lo que usé en producción. Sin barras de porcentaje — un "87% Kafka" no te dice nada.
+  </p>
+
+  <div class="mt-10 grid gap-4 sm:grid-cols-2">
+    {skillGroups.map((g) => (
+      <section class="rounded-xl border border-line bg-surface p-5">
+        <h2 class="text-sm font-medium text-ink">{g.title[lang]}</h2>
+        <ul class="mt-3 flex flex-wrap gap-1.5">
+          {g.items.map((i) => <li class="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted">{i}</li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <section class="mt-10 border-t border-line pt-6">
+    <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Dominios de negocio</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {domains[lang].map((d) => <li class="rounded-md bg-elevated px-3 py-1.5 text-sm text-ink">{d}</li>)}
+    </ul>
+  </section>
+</Page>

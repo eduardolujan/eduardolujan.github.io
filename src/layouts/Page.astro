@@ -1,0 +1,25 @@
+---
+import Layout from "./Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  path: string;
+  jsonLd?: Record<string, unknown> | null;
+  noindex?: boolean;
+}
+
+const { lang } = Astro.props;
+---
+<Layout {...Astro.props}>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-black">{lang === "es" ? "Ir al contenido" : "Skip to content"}</a>
+  <Nav lang={lang} path={Astro.props.path} />
+  <main id="main" class="mx-auto w-full max-w-5xl px-6 pb-28 pt-28 sm:px-8 md:pb-16 md:pt-32">
+    <slot />
+  </main>
+  <Footer lang={lang} />
+</Layout>

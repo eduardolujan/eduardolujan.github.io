@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Montserrat Variable";
+  src: url("/fonts/montserrat-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #000000;
+  --surface: #0a0a0a;
+  --elevated: #111111;
+  --border: #262626;
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --accent: #10b981;
+  --white: var(--text);
+  --white-icon: var(--muted);
+  --white-icon-tr: rgba(250, 250, 250, 0.06);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent); color: #000; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a { text-underline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Long-form article typography */
+.prose {
+  color: #d4d4d8;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.prose > * + * { margin-top: 1.35em; }
+.prose h2, .prose h3, .prose h4 {
+  color: var(--text); font-weight: 600; line-height: 1.25;
+  scroll-margin-top: 6rem;
+}
+.prose h2 { font-size: 1.75rem; margin-top: 2.4em; }
+.prose h3 { font-size: 1.3rem; margin-top: 2em; }
+.prose a { color: var(--accent); text-decoration: underline; }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.4em; }
+.prose blockquote {
+  border-left: 2px solid var(--accent); padding-left: 1.1em;
+  color: var(--muted); font-style: italic;
+}
+.prose :not(pre) > code {
+  font-family: theme("fontFamily.mono"); font-size: 0.875em;
+  background: var(--elevated); border: 1px solid var(--border);
+  padding: 0.15em 0.4em; border-radius: 6px; color: #d4d4d8;
+}
+.prose pre {
+  background: #0d1117 !important; border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.1rem 1.25rem; overflow-x: auto;
+  font-size: 0.875rem; line-height: 1.65;
+}
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.prose th, .prose td { border: 1px solid var(--border); padding: 0.55em 0.8em; text-align: left; }
+.prose th { background: var(--elevated); color: var(--text); }
+.prose img { border-radius: 12px; border: 1px solid var(--border); }
+.prose hr { border-color: var(--border); margin: 2.5em 0; }
+.prose .mermaid { display: flex; justify-content: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+
+@media print {
+  body { background: #fff; color: #111; }
+  nav, footer, .no-print { display: none !important; }
+  .print-card { border-color: #ddd !important; break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

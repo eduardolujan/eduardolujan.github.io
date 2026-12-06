@@ -1,0 +1,8 @@
+---
+import Page from "@/layouts/Page.astro";
+import BlogIndex from "@/components/blogIndex.astro";
+const lang = "en" as const;
+---
+<Page title="Blog" description="Engineering notes on software architecture, distributed systems, the JVM ecosystem and agentic workflows — written from practice." lang={lang} path="/blog">
+  <BlogIndex lang={lang} />
+</Page>

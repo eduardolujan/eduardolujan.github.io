@@ -1,0 +1,97 @@
+---
+import Page from "./Page.astro";
+import BlogCard from "@/components/BlogCard.astro";
+import type { Lang } from "@/i18n/ui";
+import { SITE } from "@/config/site";
+import { localizePath, t } from "@/i18n/utils";
+import { formatDate, readingTime, type Post } from "@/lib/posts";
+
+interface Props {
+  post: Post;
+  headings: { depth: number; slug: string; text: string }[];
+  related: Post[];
+  lang: Lang;
+  path: string;
+}
+
+const { post, headings, related, lang, path } = Astro.props;
+const tr = t(lang);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const url = new URL(path, SITE.url).href;
+
+const jsonLd = {
+  "@type": "TechArticle",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  inLanguage: lang,
+  url,
+  mainEntityOfPage: url,
+  author: { "@type": "Person", name: SITE.name, url: SITE.url },
+  publisher: { "@type": "Person", name: SITE.name, url: SITE.url },
+  keywords: post.data.tags.join(", "),
+};
+---
+<Page title={post.data.title} description={post.data.description} lang={lang} path={path} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-prose">
+    <a href={localizePath("/blog", lang)} class="font-mono text-xs text-muted transition-colors hover:text-accent">← {tr("blog.title")}</a>
+    <h1 class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-ink md:text-4xl">{post.data.title}</h1>
+    <p class="mt-3 text-base leading-relaxed text-muted">{post.data.description}</p>
+    <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line pb-4 font-mono text-xs text-muted">
+      <time datetime={post.data.pubDate.toISOString()}>{tr("blog.published")} {formatDate(post.data.pubDate, lang)}</time>
+      {post.data.updatedDate && <span>· {tr("blog.updated")} {formatDate(post.data.updatedDate, lang)}</span>}
+      <span>· {readingTime(post.body ?? "")} {tr("blog.minRead")}</span>
+    </div>
+
+    {toc.length >= 2 && (
+      <nav class="mt-6 rounded-xl border border-line bg-surface p-4" aria-label={tr("blog.toc")}>
+        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{tr("blog.toc")}</p>
+        <ul class="mt-2 space-y-1.5">
+          {toc.map((h) => (
+            <li class:list={[h.depth === 3 ? "pl-4" : ""]}>
+              <a href={`#${h.slug}`} class="text-sm text-muted transition-colors hover:text-accent">{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <div class="prose mt-8">
+      <slot />
+    </div>
+
+    <ul class="mt-10 flex flex-wrap gap-1.5 border-t border-line pt-6">
+      {post.data.tags.map((tag) => <li class="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted">#{tag}</li>)}
+    </ul>
+
+    {related.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">{tr("blog.related")}</h2>
+        <div class="mt-4 grid gap-4">
+          {related.map((p) => <BlogCard post={p} lang={lang} />)}
+        </div>
+      </section>
+    )}
+  </article>
+</Page>
+
+<script>
+  (async () => {
+    const codes = document.querySelectorAll<HTMLElement>("pre > code.language-mermaid");
+    if (!codes.length) return;
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "dark",
+      themeVariables: { primaryColor: "#111111", primaryBorderColor: "#10B981", lineColor: "#A1A1AA", fontFamily: "Montserrat Variable, system-ui, sans-serif" },
+    });
+    codes.forEach((code) => {
+      const div = document.createElement("div");
+      div.className = "mermaid";
+      div.textContent = code.textContent ?? "";
+      code.closest("pre")?.replaceWith(div);
+    });
+    await mermaid.run({ querySelector: ".mermaid" });
+  })();
+</script>
