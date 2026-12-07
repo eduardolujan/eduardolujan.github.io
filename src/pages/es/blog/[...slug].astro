@@ -20,7 +20,10 @@ const { Content, headings } = await render(post);
 const posts = await getPosts(lang);
 const related = relatedPosts(posts, post);
 const path = `/es/blog/${post.id.replace(/^es\//, "")}`;
+const slug = post.id.replace(/^es\//, "");
+const hasTranslation = posts.some((p) => p.id === `en/${slug}`);
+const langHref = hasTranslation ? `/blog/${slug}` : undefined;
 ---
-<PostLayout post={post} headings={headings} related={related} lang={lang} path={path}>
+<PostLayout post={post} headings={headings} related={related} lang={lang} path={path} langHref={langHref}>
   <Content />
 </PostLayout>

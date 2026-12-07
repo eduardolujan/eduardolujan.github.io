@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-07T01:31:59.190Z",
+  "total": 24,
+  "published": 22,
+  "drafts": 2,
+  "languages": {
+    "en": 12,
+    "es": 12
+  },
+  "tags": {
+    "Java": 20,
+    "Software Architecture": 16,
+    "JVM": 8,
+    "Spring Boot": 8,
+    "Migration": 6,
+    "Domain-Driven Design": 4,
+    "Distributed Systems": 4,
+    "MCP": 2,
+    "Kubernetes": 2,
+    "Virtual Threads": 2,
+    "Fintech": 2,
+    "Apache Kafka": 2
+  },
+  "articles": [
+    {
+      "slug": "mcp-server-in-java",
+      "lang": "en",
+      "file": "src/content/blog/en/mcp-server-in-java.md",
+      "title": "Building a production-ready MCP server in Java",
+      "description": "The Model Context Protocol from a Java server's perspective: the current spec revision, the official SDK and Spring AI, and the operational details most tutorials skip.",
+      "pubDate": "2026-12-12T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "MCP",
+        "Software Architecture"
+      ],
+      "words": 1633
+    },
+    {
+      "slug": "mcp-server-in-java",
+      "lang": "es",
+      "file": "src/content/blog/es/mcp-server-in-java.md",
+      "title": "Construir un servidor MCP listo para producción en Java",
+      "description": "El Model Context Protocol desde el punto de vista de un servidor Java: la revisión actual del estándar, el SDK oficial y Spring AI, y los detalles operativos que la mayoría de tutoriales omite.",
+      "pubDate": "2026-12-12T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "MCP",
+        "Software Architecture"
+      ],
+      "words": 1653
+    },
+    {
+      "slug": "valhalla-value-classes-data-structures",
+      "lang": "en",
+      "file": "src/content/blog/en/valhalla-value-classes-data-structures.md",
+      "title": "How Valhalla could change Java data structures",
+      "description": "What JEP 401 actually previews in JDK 28, and what it changes for flattening, nulls, map keys and the dream of a contiguous ArrayList<Point>.",
+      "pubDate": "2026-12-11T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "JVM",
+        "Software Architecture"
+      ],
+      "words": 1552
+    },
+    {
+      "slug": "valhalla-value-classes-data-structures",
+      "lang": "es",
+      "file": "src/content/blog/es/valhalla-value-classes-data-structures.md",
+      "title": "Cómo Valhalla podría cambiar las estructuras de datos de Java",
+      "description": "Qué previsualiza realmente el JEP 401 en JDK 28 y qué cambia para el aplanado, los nulos, las claves de mapas y el sueño de un ArrayList<Point> contiguo.",
+      "pubDate": "2026-12-11T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "JVM",
+        "Software Architecture"
+      ],
+      "words": 1718
+    },
+    {
+      "slug": "spring-boot-4-for-architects",
+      "lang": "en",
+      "file": "src/content/blog/en/spring-boot-4-for-architects.md",
+      "title": "Spring Boot 4: what software architects need to know",
+      "description": "An architectural read of Spring Boot 4 and Spring Framework 7: baselines, modularisation, null-safety contracts, API versioning, observability, native images and a safe upgrade sequence.",
+      "pubDate": "2026-12-10T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Spring Boot",
+        "Java",
+        "Software Architecture"
+      ],
+      "words": 1675
+    },
+    {
+      "slug": "spring-boot-4-for-architects",
+      "lang": "es",
+      "file": "src/content/blog/es/spring-boot-4-for-architects.md",
+      "title": "Spring Boot 4: lo que los arquitectos de software necesitan saber",
+      "description": "Una lectura arquitectónica de Spring Boot 4 y Spring Framework 7: baselines, modularización, contratos de nulabilidad, versionado de API, observabilidad, imagen nativa y una secuencia de migración segura.",
+      "pubDate": "2026-12-10T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Spring Boot",
+        "Java",
+        "Software Architecture"
+      ],
+      "words": 1675
+    },
+    {
+      "slug": "spring-boot-oom-killed-kubernetes",
+      "lang": "en",
+      "file": "src/content/blog/en/spring-boot-oom-killed-kubernetes.md",
+      "title": "Why your Spring Boot application dies in Kubernetes",
+      "description": "Exit code 137 is the kernel, not the JVM. A practical guide to cgroup v2 limits, JVM container awareness, non-heap memory and the flags that decide whether your Spring Boot pod survives.",
+      "pubDate": "2026-12-09T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Spring Boot",
+        "Kubernetes",
+        "JVM"
+      ],
+      "words": 1818
+    },
+    {
+      "slug": "spring-boot-oom-killed-kubernetes",
+      "lang": "es",
+      "file": "src/content/blog/es/spring-boot-oom-killed-kubernetes.md",
+      "title": "Por qué tu aplicación Spring Boot muere en Kubernetes",
+      "description": "El código de salida 137 es el kernel, no la JVM. Una guía práctica sobre límites de cgroup v2, container awareness de la JVM, memoria fuera del heap y los flags que deciden si tu pod de Spring Boot sobrevive.",
+      "pubDate": "2026-12-09T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Spring Boot",
+        "Kubernetes",
+        "JVM"
+      ],
+      "words": 1986
+    },
+    {
+      "slug": "java-17-to-25-migration",
+      "lang": "en",
+      "file": "src/content/blog/en/java-17-to-25-migration.md",
+      "title": "Migrating enterprise applications from Java 17 to Java 25",
+      "description": "A two-LTS migration strategy: what actually changed between 21 and 25, the integrity changes that break at runtime, and a plan for teams still on 17.",
+      "pubDate": "2026-12-08T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "Migration",
+        "JVM"
+      ],
+      "words": 1645
+    },
+    {
+      "slug": "java-17-to-25-migration",
+      "lang": "es",
+      "file": "src/content/blog/es/java-17-to-25-migration.md",
+      "title": "Migrar aplicaciones empresariales de Java 17 a Java 25",
+      "description": "Estrategia de migración entre dos LTS: qué cambió realmente entre 21 y 25, los cambios de integridad que rompen en ejecución y un plan para equipos que siguen en 17.",
+      "pubDate": "2026-12-08T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "Migration",
+        "JVM"
+      ],
+      "words": 1696
+    },
+    {
+      "slug": "virtual-threads-vs-reactive-programming",
+      "lang": "en",
+      "file": "src/content/blog/en/virtual-threads-vs-reactive-programming.md",
+      "title": "Are virtual threads killing reactive programming?",
+      "description": "A working comparison of virtual threads and reactive code in Java: carrier threads, heap-backed stacks, pinning after JDK 24, backpressure, observability and when each model still earns its place.",
+      "pubDate": "2026-12-07T00:30:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "Virtual Threads",
+        "Software Architecture"
+      ],
+      "words": 1712
+    },
+    {
+      "slug": "virtual-threads-vs-reactive-programming",
+      "lang": "es",
+      "file": "src/content/blog/es/virtual-threads-vs-reactive-programming.md",
+      "title": "¿Los virtual threads están matando la programación reactiva?",
+      "description": "Una comparación práctica entre hilos virtuales y código reactivo en Java: hilos portadores, pilas en el heap, pinning tras JDK 24, contrapresión, observabilidad y cuándo sigue ganando cada modelo.",
+      "pubDate": "2026-12-07T00:30:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "Virtual Threads",
+        "Software Architecture"
+      ],
+      "words": 1750
+    },
+    {
+      "slug": "spring-boot-2-6-to-3-migration",
+      "lang": "en",
+      "file": "src/content/blog/en/spring-boot-2-6-to-3-migration.md",
+      "title": "Spring Boot 2.6 to 3.x: the migration nobody budgets for",
+      "description": "Jakarta namespaces, Spring Security 6, Hibernate 6, renamed properties and Micrometer Tracing — a safe, staged upgrade path from Spring Boot 2.6 to 3.x.",
+      "pubDate": "2026-12-05",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Spring Boot",
+        "Java",
+        "Migration"
+      ],
+      "words": 1293
+    },
+    {
+      "slug": "spring-boot-2-6-to-3-migration",
+      "lang": "es",
+      "file": "src/content/blog/es/spring-boot-2-6-to-3-migration.md",
+      "title": "Spring Boot 2.6 a 3.x: la migración que nadie presupuesta",
+      "description": "Namespaces Jakarta, Spring Security 6, Hibernate 6, propiedades renombradas y Micrometer Tracing: un camino de actualización por etapas, seguro, de Spring Boot 2.6 a 3.x.",
+      "pubDate": "2026-12-05",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Spring Boot",
+        "Java",
+        "Migration"
+      ],
+      "words": 1258
+    },
+    {
+      "slug": "java-17-to-21-migration",
+      "lang": "en",
+      "file": "src/content/blog/en/java-17-to-21-migration.md",
+      "title": "Java 17 to 21: a migration that survives production",
+      "description": "A pragmatic upgrade guide: feature inventory, removed and degraded APIs, toolchains, virtual-thread pitfalls, GC changes and a phased rollout with rollback.",
+      "pubDate": "2026-12-03",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "JVM",
+        "Migration"
+      ],
+      "words": 1565
+    },
+    {
+      "slug": "java-17-to-21-migration",
+      "lang": "es",
+      "file": "src/content/blog/es/java-17-to-21-migration.md",
+      "title": "Java 17 a 21: una migración que sobrevive a producción",
+      "description": "Guía pragmática de actualización: inventario de features, APIs eliminadas y degradadas, toolchains, trampas de hilos virtuales, cambios de GC y un despliegue por fases con rollback.",
+      "pubDate": "2026-12-03",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "JVM",
+        "Migration"
+      ],
+      "words": 1568
+    },
+    {
+      "slug": "spring-boot-production-checklist",
+      "lang": "en",
+      "file": "src/content/blog/en/spring-boot-production-checklist.md",
+      "title": "A production checklist for Spring Boot 3 services",
+      "description": "Config that fails fast, graceful shutdown, Actuator and tracing, ProblemDetail errors, timeouts, JPA traps and virtual threads — the defaults worth setting before production.",
+      "pubDate": "2026-11-30",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Spring Boot",
+        "Java",
+        "Software Architecture"
+      ],
+      "words": 1537
+    },
+    {
+      "slug": "spring-boot-production-checklist",
+      "lang": "es",
+      "file": "src/content/blog/es/spring-boot-production-checklist.md",
+      "title": "Una checklist de producción para servicios Spring Boot 3",
+      "description": "Configuración que falla rápido, apagado ordenado, Actuator y tracing, errores con ProblemDetail, timeouts, trampas de JPA e hilos virtuales: los defaults que conviene fijar antes de producción.",
+      "pubDate": "2026-11-30",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Spring Boot",
+        "Java",
+        "Software Architecture"
+      ],
+      "words": 1518
+    },
+    {
+      "slug": "ddd-aggregates-transaction-boundaries",
+      "lang": "en",
+      "file": "src/content/blog/en/ddd-aggregates-transaction-boundaries.md",
+      "title": "Aggregates are transaction boundaries, not table mappings",
+      "description": "How to size aggregates by invariants, keep one transaction per aggregate, and move cross-aggregate consistency to domain events and the outbox pattern.",
+      "pubDate": "2026-11-24",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Domain-Driven Design",
+        "Software Architecture",
+        "Distributed Systems",
+        "Java"
+      ],
+      "words": 1254
+    },
+    {
+      "slug": "ddd-aggregates-transaction-boundaries",
+      "lang": "es",
+      "file": "src/content/blog/es/ddd-aggregates-transaction-boundaries.md",
+      "title": "Los agregados son límites de transacción, no mapeos de tablas",
+      "description": "Cómo dimensionar agregados por invariantes, mantener una transacción por agregado y llevar la consistencia entre agregados a eventos de dominio y al patrón outbox.",
+      "pubDate": "2026-11-24",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Domain-Driven Design",
+        "Software Architecture",
+        "Distributed Systems",
+        "Java"
+      ],
+      "words": 1250
+    },
+    {
+      "slug": "event-boundaries-in-payments",
+      "lang": "en",
+      "file": "src/content/blog/en/event-boundaries-in-payments.md",
+      "title": "Where the boundary actually goes: payments inside a modular monolith",
+      "description": "A working note on choosing domain boundaries when the payment flow spans several databases, a legacy core and your own on-call rotation.",
+      "pubDate": "2026-11-20",
+      "updatedDate": null,
+      "draft": true,
+      "tags": [
+        "Software Architecture",
+        "Domain-Driven Design",
+        "Fintech"
+      ],
+      "words": 150
+    },
+    {
+      "slug": "event-boundaries-in-payments",
+      "lang": "es",
+      "file": "src/content/blog/es/event-boundaries-in-payments.md",
+      "title": "Dónde va realmente el límite: pagos dentro de un monolito modular",
+      "description": "Una nota de trabajo sobre cómo elegir límites de dominio cuando el flujo de pagos atraviesa varias bases, un core legacy y tu propia guardia.",
+      "pubDate": "2026-11-20",
+      "updatedDate": null,
+      "draft": true,
+      "tags": [
+        "Software Architecture",
+        "Domain-Driven Design",
+        "Fintech"
+      ],
+      "words": 161
+    },
+    {
+      "slug": "kafka-exactly-once-end-to-end",
+      "lang": "en",
+      "file": "src/content/blog/en/kafka-exactly-once-end-to-end.md",
+      "title": "Exactly-once is a property of the whole pipeline, not of your producer",
+      "description": "A practical guide to Kafka delivery guarantees: idempotent producers, transactions, read_committed, rebalances and the idempotent sink you still need.",
+      "pubDate": "2026-11-18",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Apache Kafka",
+        "Distributed Systems",
+        "Software Architecture",
+        "Java"
+      ],
+      "words": 1241
+    },
+    {
+      "slug": "kafka-exactly-once-end-to-end",
+      "lang": "es",
+      "file": "src/content/blog/es/kafka-exactly-once-end-to-end.md",
+      "title": "Exactly-once es una propiedad de todo el pipeline, no de tu productor",
+      "description": "Guía práctica de garantías de entrega en Kafka: productores idempotentes, transacciones, read_committed, rebalances y el sink idempotente que igual necesitas.",
+      "pubDate": "2026-11-18",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Apache Kafka",
+        "Distributed Systems",
+        "Software Architecture",
+        "Java"
+      ],
+      "words": 1246
+    }
+  ]
+}

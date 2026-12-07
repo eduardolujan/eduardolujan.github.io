@@ -36,12 +36,22 @@ const switchHref = langHref ?? alternatePath(path, lang);
         </li>
       ))}
       <li>
-        <a href={switchHref} hreflang={lang === "en" ? "es" : "en"} class="rounded-md border border-line px-2 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent" aria-label={tr("a11y.lang")}>
-          {other}
-        </a>
+        {switchHref ? (
+          <a href={switchHref} hreflang={lang === "en" ? "es" : "en"} class="rounded-md border border-line px-2 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent" aria-label={tr("a11y.lang")}>
+            {other}
+          </a>
+        ) : (
+          <span class="rounded-md border border-line px-2 py-1 text-xs text-muted/40" title={lang === "es" ? "Traducción pendiente" : "Translation pending"} aria-disabled="true">
+            {other}
+          </span>
+        )}
       </li>
     </ul>
-    <a href={switchHref} hreflang={lang === "en" ? "es" : "en"} class="rounded-md border border-line px-2 py-1 text-xs text-muted md:hidden" aria-label={tr("a11y.lang")}>{other}</a>
+    {switchHref ? (
+      <a href={switchHref} hreflang={lang === "en" ? "es" : "en"} class="rounded-md border border-line px-2 py-1 text-xs text-muted md:hidden" aria-label={tr("a11y.lang")}>{other}</a>
+    ) : (
+      <span class="rounded-md border border-line px-2 py-1 text-xs text-muted/40 md:hidden" title={lang === "es" ? "Traducción pendiente" : "Translation pending"} aria-disabled="true">{other}</span>
+    )}
   </nav>
 </header>
 

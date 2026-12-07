@@ -12,9 +12,10 @@ interface Props {
   related: Post[];
   lang: Lang;
   path: string;
+  langHref?: string;
 }
 
-const { post, headings, related, lang, path } = Astro.props;
+const { post, headings, related, lang, path, langHref } = Astro.props;
 const tr = t(lang);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const url = new URL(path, SITE.url).href;
@@ -33,7 +34,7 @@ const jsonLd = {
   keywords: post.data.tags.join(", "),
 };
 ---
-<Page title={post.data.title} description={post.data.description} lang={lang} path={path} jsonLd={jsonLd}>
+<Page title={post.data.title} description={post.data.description} lang={lang} path={path} langHref={langHref} jsonLd={jsonLd}>
   <article class="mx-auto max-w-prose">
     <a href={localizePath("/blog", lang)} class="font-mono text-xs text-muted transition-colors hover:text-accent">← {tr("blog.title")}</a>
     <h1 class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-ink md:text-4xl">{post.data.title}</h1>

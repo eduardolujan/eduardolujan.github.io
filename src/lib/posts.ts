@@ -7,11 +7,21 @@ export type Post = CollectionEntry<"blog">;
 export const SHOW_DRAFTS =
   import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "true";
 
+/**
+ * Scheduled publishing: a post with a future pubDate stays hidden until its
+ * date arrives. The daily deploy workflow rebuilds the site, so no manual
+ * step is needed on the day.
+ */
+export function isPublished(data: Post["data"], now = Date.now()): boolean {
+  return SHOW_DRAFTS || (!data.draft && data.pubDate.valueOf() <= now);
+}
+
 export async function getPosts(lang: Lang): Promise<Post[]> {
+  const now = Date.now();
   return (
     await getCollection(
       "blog",
-      ({ data }) => data.lang === lang && (SHOW_DRAFTS || !data.draft),
+      ({ data }) => data.lang === lang && isPublished(data, now),
     )
   ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }

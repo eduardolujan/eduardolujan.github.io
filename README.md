@@ -64,6 +64,10 @@ draft: false              # true = never published
 Drafts (`draft: true`) are excluded from production and from RSS. Set `PUBLIC_SHOW_DRAFTS=true`
 with `npm run build` to preview them locally.
 
+Scheduled publishing: a post with a future `pubDate` stays hidden until that date. The deploy
+workflow runs daily at 06:00 UTC, so pushing an article dated next week publishes it on its own.
+To publish several articles one per day, give each one a successive `pubDate` and push them together.
+
 ## Updating the résumé
 
 - Professional content: `src/data/experience.ts`, `src/data/skills.ts`, `src/data/content.ts`.
