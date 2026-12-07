@@ -42,7 +42,7 @@ export const ui = {
     "blog.related": "Related articles",
     "blog.rss": "RSS feed",
     "home.eyebrow": "Software Architect & Technical Leader",
-    "home.cta": "See the résumé",
+    "home.cta": "See my CV",
     "home.ctaProjects": "Explore projects",
     "home.focus": "Where I create leverage",
     "home.projects": "Selected work",

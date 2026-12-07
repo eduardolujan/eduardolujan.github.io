@@ -36,7 +36,7 @@ const c = copy[lang];
   <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">{c.lead}</p>
 
   <div class="mt-8 flex flex-wrap items-center gap-3">
-    <a href={localizePath("/resume", lang)} class="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-90">{tr("home.cta")}</a>
+    <a href={localizePath("/resume", lang)} class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-90">{tr("home.cta")}</a>
     <a href={localizePath("/projects", lang)} class="rounded-lg border border-line px-4 py-2.5 text-sm text-ink transition-colors hover:border-accent hover:text-accent">{tr("home.ctaProjects")}</a>
     <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-line p-2.5 text-muted transition-colors hover:border-accent hover:text-accent" aria-label="GitHub">
       <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d="M12.001 2C6.476 2 2.001 6.475 2.001 12c0 4.425 2.862 8.162 6.837 9.487.5.088.688-.212.688-.475 0-.237-.012-1.025-.012-1.862-2.513.462-3.163-.613-3.363-1.175-.112-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.337 1.087 2.912.825.087-.65.35-1.088.638-1.338-2.226-.25-4.551-1.113-4.551-4.938 0-1.087.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.025a9.2 9.2 0 0 1 2.5-.337c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.025 2.75-1.025.55 1.375.2 2.4.1 2.65.638.7 1.025 1.588 1.025 2.688 0 3.837-2.338 4.687-4.562 4.937.362.313.675.913.675 1.85 0 1.338-.013 2.413-.013 2.75 0 .263.188.575.688.487a10 10 0 0 0 6.2-9.487C22.001 6.475 17.526 2 12.001 2Z"/></svg>
@@ -44,7 +44,7 @@ const c = copy[lang];
     <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-line p-2.5 text-muted transition-colors hover:border-accent hover:text-accent" aria-label="LinkedIn">
       <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d="M18.336 18.339h-2.665v-4.177c0-.996-.02-2.278-1.389-2.278-1.39 0-1.602 1.084-1.602 2.204v4.251h-2.665V9.75h2.56v1.171h.035c.358-.675 1.228-1.387 2.527-1.387 2.7 0 3.2 1.777 3.2 4.091v4.714ZM7.004 8.575a1.545 1.545 0 1 1 0-3.09 1.545 1.545 0 0 1 0 3.09Zm1.336 9.764H5.667V9.75H8.34v8.589ZM19.67 3H4.329C3.595 3 3 3.58 3 4.297v15.406C3 20.42 3.595 21 4.329 21H19.67C20.401 21 21 20.42 21 19.703V4.297C21 3.58 20.401 3 19.67 3Z"/></svg>
     </a>
-    <a href={`mailto:${SITE.email}`} class="rounded-lg border border-line p-2.5 text-muted transition-colors hover:border-accent hover:text-accent" aria-label={tr("common.email")}>
+    <a href={`mailto:${SITE.email}`} class="rounded-lg bg-accent p-2.5 text-black transition-opacity hover:opacity-90" aria-label={tr("common.email")}>
       <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d="m18.73 5.41-1.28 1L12 10.46 6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64"/></svg>
     </a>
   </div>
@@ -58,7 +58,7 @@ const c = copy[lang];
   <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">{c.focusKicker}</h2>
   <div class="mt-6 grid gap-4 sm:grid-cols-2">
     {focusAreas[lang].map((area) => (
-      <article class="rounded-xl border border-line bg-surface p-5 transition-colors hover:border-line/80 hover:bg-elevated">
+      <article class="rounded-xl border border-accent/40 bg-surface p-5 transition-colors hover:border-accent hover:bg-elevated">
         <h3 class="text-base font-medium text-ink">{area.title}</h3>
         <p class="mt-2 text-sm leading-relaxed text-muted">{area.body}</p>
       </article>
