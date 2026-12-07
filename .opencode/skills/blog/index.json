@@ -1,28 +1,60 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-07T01:31:59.190Z",
-  "total": 24,
-  "published": 22,
+  "generatedAt": "2026-12-07T02:26:37.849Z",
+  "total": 26,
+  "published": 24,
   "drafts": 2,
   "languages": {
-    "en": 12,
-    "es": 12
+    "en": 13,
+    "es": 13
   },
   "tags": {
-    "Java": 20,
-    "Software Architecture": 16,
+    "Java": 22,
+    "Software Architecture": 18,
     "JVM": 8,
     "Spring Boot": 8,
     "Migration": 6,
+    "Virtual Threads": 4,
     "Domain-Driven Design": 4,
     "Distributed Systems": 4,
     "MCP": 2,
     "Kubernetes": 2,
-    "Virtual Threads": 2,
     "Fintech": 2,
     "Apache Kafka": 2
   },
   "articles": [
+    {
+      "slug": "structured-concurrency-java",
+      "lang": "en",
+      "file": "src/content/blog/en/structured-concurrency-java.md",
+      "title": "Structured concurrency: when a task fails, its siblings must die",
+      "description": "A failing Future leaves its siblings running: how StructuredTaskScope confines subtask lifetimes, propagates failures, cancels the rest and shows the hierarchy in a thread dump.",
+      "pubDate": "2026-12-13T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "Virtual Threads",
+        "Software Architecture"
+      ],
+      "words": 1601
+    },
+    {
+      "slug": "structured-concurrency-java",
+      "lang": "es",
+      "file": "src/content/blog/es/structured-concurrency-java.md",
+      "title": "Concurrencia estructurada: cuando una tarea falla, sus hermanas deben morir",
+      "description": "Un Future que falla deja a sus hermanos corriendo: cómo StructuredTaskScope confina el ciclo de vida de sus subtareas, propaga el fallo, cancela al resto y muestra la jerarquía en un thread dump.",
+      "pubDate": "2026-12-13T09:00:00Z",
+      "updatedDate": null,
+      "draft": false,
+      "tags": [
+        "Java",
+        "Virtual Threads",
+        "Software Architecture"
+      ],
+      "words": 1657
+    },
     {
       "slug": "mcp-server-in-java",
       "lang": "en",
@@ -133,7 +165,7 @@
         "Kubernetes",
         "JVM"
       ],
-      "words": 1818
+      "words": 1819
     },
     {
       "slug": "spring-boot-oom-killed-kubernetes",
@@ -149,7 +181,7 @@
         "Kubernetes",
         "JVM"
       ],
-      "words": 1986
+      "words": 1991
     },
     {
       "slug": "java-17-to-25-migration",
@@ -165,7 +197,7 @@
         "Migration",
         "JVM"
       ],
-      "words": 1645
+      "words": 1631
     },
     {
       "slug": "java-17-to-25-migration",
@@ -181,7 +213,7 @@
         "Migration",
         "JVM"
       ],
-      "words": 1696
+      "words": 1706
     },
     {
       "slug": "virtual-threads-vs-reactive-programming",
