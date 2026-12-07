@@ -91,11 +91,25 @@ const jsonLd = {
       theme: "dark",
       themeVariables: { primaryColor: "#111111", primaryBorderColor: "#10B981", lineColor: "#A1A1AA", fontFamily: "Montserrat Variable, system-ui, sans-serif" },
     });
+    const label = document.documentElement.lang === "es" ? "Código del diagrama" : "Diagram source";
     for (const pre of blocks) {
+      const source = pre.textContent ?? "";
+      const figure = document.createElement("figure");
+      figure.className = "mermaid-figure my-6";
       const div = document.createElement("div");
       div.className = "mermaid";
-      div.textContent = pre.textContent ?? "";
-      pre.replaceWith(div);
+      div.textContent = source;
+      const details = document.createElement("details");
+      details.className = "mt-2 rounded-lg border border-line bg-surface";
+      const summary = document.createElement("summary");
+      summary.className = "cursor-pointer px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-accent";
+      summary.textContent = `mermaid · ${label}`;
+      const code = document.createElement("pre");
+      code.className = "overflow-x-auto border-t border-line px-3 py-3 font-mono text-xs leading-relaxed text-muted";
+      code.textContent = source;
+      details.append(summary, code);
+      figure.append(div, details);
+      pre.replaceWith(figure);
     }
     await mermaid.run({ querySelector: ".mermaid" });
   })();

@@ -49,6 +49,20 @@ const rssHref = lang === "es" ? "/es/rss.xml" : "/rss.xml";
         </div>
       ))}
     </div>
+    <nav
+      id="blog-pagination"
+      hidden
+      class="mt-8 flex flex-wrap items-center justify-center gap-2"
+      aria-label={tr("blog.title")}
+      data-prev={tr("blog.prev")}
+      data-next={tr("blog.next")}
+      data-page-of={tr("blog.pageOf")}
+    >
+      <button type="button" data-page-prev class="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:text-muted">{tr("blog.prev")}</button>
+      <span data-page-numbers class="flex flex-wrap gap-2"></span>
+      <button type="button" data-page-next class="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:text-muted">{tr("blog.next")}</button>
+      <p data-page-status class="sr-only" aria-live="polite"></p>
+    </nav>
   </>
 )}
 
@@ -60,24 +74,63 @@ const rssHref = lang === "es" ? "/es/rss.xml" : "/rss.xml";
 </style>
 
 <script>
+  const PAGE_SIZE = 5;
   const input = document.querySelector<HTMLInputElement>("#blog-filter");
   const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-post]"));
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tag-filter]"));
+  const pagination = document.querySelector<HTMLElement>("#blog-pagination");
+  const prev = pagination?.querySelector<HTMLButtonElement>("[data-page-prev]") ?? null;
+  const next = pagination?.querySelector<HTMLButtonElement>("[data-page-next]") ?? null;
+  const numbers = pagination?.querySelector<HTMLElement>("[data-page-numbers]") ?? null;
+  const status = pagination?.querySelector<HTMLElement>("[data-page-status]") ?? null;
+  const pageTemplate = pagination?.dataset.pageOf ?? "{page}/{pages}";
   let activeTag = "all";
+  let page = 1;
 
-  function apply() {
+  function matches(card: HTMLElement): boolean {
+    const article = card.querySelector("article");
+    const haystack = article?.dataset.search ?? "";
+    const tags = (article?.dataset.tags ?? "").split("|");
     const q = (input?.value ?? "").toLowerCase().trim();
-    let visible = 0;
-    for (const card of cards) {
-      const article = card.querySelector("article");
-      const haystack = article?.dataset.search ?? "";
-      const tags = (article?.dataset.tags ?? "").split("|");
-      const matches = (activeTag === "all" || tags.includes(activeTag)) && (!q || haystack.includes(q));
-      card.hidden = !matches;
-      if (matches) visible += 1;
-    }
+    return (activeTag === "all" || tags.includes(activeTag)) && (!q || haystack.includes(q));
+  }
+
+  function apply(resetPage = false) {
+    if (resetPage) page = 1;
+    const list = cards.filter(matches);
+    const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    page = Math.min(page, pages);
+    const start = (page - 1) * PAGE_SIZE;
+    for (const card of cards) card.hidden = true;
+    for (const card of list.slice(start, start + PAGE_SIZE)) card.hidden = false;
+
     const empty = document.querySelector<HTMLElement>("#blog-noresults");
-    if (empty) empty.hidden = visible > 0;
+    if (empty) empty.hidden = list.length > 0;
+
+    if (pagination && prev && next && status) {
+      pagination.hidden = list.length <= PAGE_SIZE;
+      prev.disabled = page <= 1;
+      next.disabled = page >= pages;
+      status.textContent = pageTemplate.replace("{page}", String(page)).replace("{pages}", String(pages));
+      if (numbers) {
+        numbers.replaceChildren(
+          ...Array.from({ length: pages }, (_, i) => {
+            const n = i + 1;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = String(n);
+            button.dataset.page = String(n);
+            if (n === page) button.setAttribute("aria-current", "page");
+            button.className =
+              "rounded-md border px-2.5 py-1 font-mono text-xs transition-colors " +
+              (n === page
+                ? "border-accent text-accent"
+                : "border-line text-muted hover:border-accent hover:text-accent");
+            return button;
+          }),
+        );
+      }
+    }
   }
 
   function select(tag: string, sync = false) {
@@ -85,7 +138,7 @@ const rssHref = lang === "es" ? "/es/rss.xml" : "/rss.xml";
     for (const button of buttons) {
       button.setAttribute("aria-pressed", String(button.dataset.tagFilter === tag));
     }
-    apply();
+    apply(true);
     if (sync) {
       const url = new URL(location.href);
       if (tag === "all") url.searchParams.delete("tag");
@@ -97,10 +150,20 @@ const rssHref = lang === "es" ? "/es/rss.xml" : "/rss.xml";
   const initial = new URLSearchParams(location.search).get("tag");
   if (initial && buttons.some((button) => button.dataset.tagFilter === initial)) {
     select(initial);
+  } else {
+    apply();
   }
 
-  input?.addEventListener("input", apply);
+  input?.addEventListener("input", () => apply(true));
   for (const button of buttons) {
     button.addEventListener("click", () => select(button.dataset.tagFilter ?? "all", true));
   }
+  prev?.addEventListener("click", () => { page -= 1; apply(); });
+  next?.addEventListener("click", () => { page += 1; apply(); });
+  numbers?.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-page]");
+    if (!button) return;
+    page = Number(button.dataset.page);
+    apply();
+  });
 </script>
