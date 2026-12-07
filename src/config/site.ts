@@ -1,5 +1,5 @@
 export const SITE = {
-  url: "https://eduardolujan.github.io",
+  url: "https://eduardolujan.com",
   name: "Eduardo Luján Pérez",
   shortName: "Eduardo Luján",
   email: "eduardo.lujan.p@gmail.com",

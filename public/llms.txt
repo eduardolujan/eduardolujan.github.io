@@ -4,34 +4,34 @@
 > Focus: distributed systems, domain-driven design, event-driven architecture, modular
 > monoliths, payments and fintech platforms.
 
-Canonical site: https://eduardolujan.github.io
+Canonical site: https://eduardolujan.com
 
 ## Language
 
-- English (default): https://eduardolujan.github.io/
-- Spanish: https://eduardolujan.github.io/es/
+- English (default): https://eduardolujan.com/
+- Spanish: https://eduardolujan.com/es/
 
 ## Sections
 
-- [Home](https://eduardolujan.github.io/): positioning, focus areas, selected work
-- [About](https://eduardolujan.github.io/about/): engineering philosophy and leadership approach
-- [Experience](https://eduardolujan.github.io/experience/): roles, responsibilities, technology
-- [Technical expertise](https://eduardolujan.github.io/expertise/): architecture, JVM, messaging, data, testing, cloud
-- [Résumé](https://eduardolujan.github.io/resume/): printable and ATS-friendly
-  - [PDF](https://eduardolujan.github.io/Eduardo-Lujan-Perez-Software-Architect.pdf)
-- [Projects](https://eduardolujan.github.io/projects/): public architecture references
-- [Blog](https://eduardolujan.github.io/blog/): engineering notes
-  - [RSS](https://eduardolujan.github.io/rss.xml)
-  - [RSS (Spanish)](https://eduardolujan.github.io/es/rss.xml)
-- [Contact](https://eduardolujan.github.io/contact/)
+- [Home](https://eduardolujan.com/): positioning, focus areas, selected work
+- [About](https://eduardolujan.com/about/): engineering philosophy and leadership approach
+- [Experience](https://eduardolujan.com/experience/): roles, responsibilities, technology
+- [Technical expertise](https://eduardolujan.com/expertise/): architecture, JVM, messaging, data, testing, cloud
+- [Résumé](https://eduardolujan.com/resume/): printable and ATS-friendly
+  - [PDF](https://eduardolujan.com/Eduardo-Lujan-Perez-Software-Architect.pdf)
+- [Projects](https://eduardolujan.com/projects/): public architecture references
+- [Blog](https://eduardolujan.com/blog/): engineering notes
+  - [RSS](https://eduardolujan.com/rss.xml)
+  - [RSS (Spanish)](https://eduardolujan.com/es/rss.xml)
+- [Contact](https://eduardolujan.com/contact/)
 
 ## Articles
 
-- [Exactly-once is a property of the whole pipeline, not of your producer](https://eduardolujan.github.io/blog/kafka-exactly-once-end-to-end/)
-- [Aggregates are transaction boundaries, not table mappings](https://eduardolujan.github.io/blog/ddd-aggregates-transaction-boundaries/)
-- [A production checklist for Spring Boot 3 services](https://eduardolujan.github.io/blog/spring-boot-production-checklist/)
-- [Java 17 to 21: a migration that survives production](https://eduardolujan.github.io/blog/java-17-to-21-migration/)
-- [Spring Boot 2.6 to 3.x: the migration nobody budgets for](https://eduardolujan.github.io/blog/spring-boot-2-6-to-3-migration/)
+- [Exactly-once is a property of the whole pipeline, not of your producer](https://eduardolujan.com/blog/kafka-exactly-once-end-to-end/)
+- [Aggregates are transaction boundaries, not table mappings](https://eduardolujan.com/blog/ddd-aggregates-transaction-boundaries/)
+- [A production checklist for Spring Boot 3 services](https://eduardolujan.com/blog/spring-boot-production-checklist/)
+- [Java 17 to 21: a migration that survives production](https://eduardolujan.com/blog/java-17-to-21-migration/)
+- [Spring Boot 2.6 to 3.x: the migration nobody budgets for](https://eduardolujan.com/blog/spring-boot-2-6-to-3-migration/)
 
 ## Contact
 

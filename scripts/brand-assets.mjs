@@ -27,7 +27,7 @@ const og = `
   <text x="96" y="446" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="${MUTED}">Architecting complexity. Engineering simplicity.</text>
 
   <text x="96" y="534" font-family="SF Mono, Menlo, monospace" font-size="20" fill="${MUTED}">Java · Spring Boot · Kafka · DDD · Distributed Systems</text>
-  <text x="1104" y="534" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="20" fill="${ACCENT}">eduardolujan.github.io</text>
+  <text x="1104" y="534" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="20" fill="${ACCENT}">eduardolujan.com</text>
 </svg>`;
 
 const icon = `
