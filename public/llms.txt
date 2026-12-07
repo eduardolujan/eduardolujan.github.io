@@ -1,35 +1,49 @@
-# Portfolio
+# Eduardo Luján Pérez
 
-> Open-source personal portfolio template for developers, built with Astro, React, and Tailwind CSS.
-> Designed to be cloned, customized, and deployed with minimal configuration; includes a working
-> contact form, a Spotify album embed, and a Firebase-backed like counter.
+> Software Architect & Technical Leader with 16+ years building backend systems in Java.
+> Focus: distributed systems, domain-driven design, event-driven architecture, modular
+> monoliths, payments and fintech platforms.
 
-Built as an Astro static site with React islands for interactive components. Requires Node.js >= 20
-and pnpm >= 9. External services needed for full functionality: a Formspree account (contact form)
-and a Firebase project (like counter). Spotify embed is a plain HTML iframe--no API key required.
+Canonical site: https://eduardolujan.github.io
 
-## Docs
+## Language
 
-- [README](https://github.com/Gothsec/Portfolio/blob/main/README.md): setup instructions, configuration guides for Spotify and Formspree, project structure, and deployment notes
-- [Spotify configuration guide](https://github.com/Gothsec/Portfolio/blob/main/README.md#show-your-favorite-spotify-album-or-your-own-): how to embed a Spotify album via iframe in `src/components/footer.astro`
-- [Formspree configuration guide](https://github.com/Gothsec/Portfolio/blob/main/README.md#set-up-contact-form-formspree-): how to wire the contact form in `src/components/contact.astro` to a Formspree endpoint
-- [Live demo](https://darkminimal.vercel.app): deployed instance of the portfolio
-- [Astro Themes listing](https://astro.build/themes/details/dark-minimal/): official theme entry
+- English (default): https://eduardolujan.github.io/
+- Spanish: https://eduardolujan.github.io/es/
+
+## Sections
+
+- [Home](https://eduardolujan.github.io/): positioning, focus areas, selected work
+- [About](https://eduardolujan.github.io/about/): engineering philosophy and leadership approach
+- [Experience](https://eduardolujan.github.io/experience/): roles, responsibilities, technology
+- [Technical expertise](https://eduardolujan.github.io/expertise/): architecture, JVM, messaging, data, testing, cloud
+- [Résumé](https://eduardolujan.github.io/resume/): printable and ATS-friendly
+  - [PDF](https://eduardolujan.github.io/Eduardo-Lujan-Perez-Software-Architect.pdf)
+- [Projects](https://eduardolujan.github.io/projects/): public architecture references
+- [Blog](https://eduardolujan.github.io/blog/): engineering notes
+  - [RSS](https://eduardolujan.github.io/rss.xml)
+  - [RSS (Spanish)](https://eduardolujan.github.io/es/rss.xml)
+- [Contact](https://eduardolujan.github.io/contact/)
+
+## Articles
+
+- [Exactly-once is a property of the whole pipeline, not of your producer](https://eduardolujan.github.io/blog/kafka-exactly-once-end-to-end/)
+- [Aggregates are transaction boundaries, not table mappings](https://eduardolujan.github.io/blog/ddd-aggregates-transaction-boundaries/)
+- [A production checklist for Spring Boot 3 services](https://eduardolujan.github.io/blog/spring-boot-production-checklist/)
+- [Java 17 to 21: a migration that survives production](https://eduardolujan.github.io/blog/java-17-to-21-migration/)
+- [Spring Boot 2.6 to 3.x: the migration nobody budgets for](https://eduardolujan.github.io/blog/spring-boot-2-6-to-3-migration/)
+
+## Contact
+
+- Email: eduardo.lujan.p@gmail.com
+- LinkedIn: https://www.linkedin.com/in/eduardolujan/
+- GitHub: https://github.com/eduardolujan
 
 ## Stack
 
-- **Astro** -- static site generator and component orchestrator
-- **React 19** -- interactive islands (LetterGlitch animation, LikeButton, SkillsList)
-- **Tailwind CSS** -- utility-first styling
-- **TypeScript** -- type checking across `.astro` and `.tsx` files
-- **Firebase / Firestore** -- realtime like counter with optimistic UI updates
-- **Formspree** -- serverless contact form backend
-- **Montserrat** (Fontsource variable) -- primary typeface
-- **OGL** -- WebGL utility used by the LetterGlitch canvas effect
-- **pnpm** -- package manager (enforced via `only-allow`)
+Astro 7, TypeScript, Tailwind CSS 3, Markdown content collections, Shiki, Mermaid,
+GitHub Actions and GitHub Pages. Static output, no backend.
 
-## Optional
+## Attribution
 
-- [MIT License](https://opensource.org/licenses/mit): copyright 2026 Oscar Hernandez; attribution required on redistribution
-- [GitHub repository](https://github.com/Gothsec/Portfolio): source code, issues, and pull requests
-- [ReactBits Showcase](https://www.reactbits.dev/showcase): LetterGlitch component origin
+Design based on Darkminimal by Andres Hernandez, MIT License.

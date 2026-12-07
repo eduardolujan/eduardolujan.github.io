@@ -9,8 +9,9 @@ const { post, lang } = Astro.props;
 const tr = t(lang);
 const slug = post.id.replace(/^(en|es)\//, "");
 const href = localizePath(`/blog/${slug}`, lang);
+const tagHref = (tag: string) => `${localizePath("/blog", lang)}?tag=${encodeURIComponent(tag)}`;
 ---
-<article class="group rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/40" data-tags={post.data.tags.join(" ")} data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(" ")}`.toLowerCase()}>
+<article class="group rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/40" data-tags={post.data.tags.join("|")} data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(" ")}`.toLowerCase()}>
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-muted">
     <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
     <span aria-hidden="true">·</span>
@@ -21,6 +22,10 @@ const href = localizePath(`/blog/${slug}`, lang);
   </h2>
   <p class="mt-2 text-sm leading-relaxed text-muted">{post.data.description}</p>
   <ul class="mt-4 flex flex-wrap gap-1.5">
-    {post.data.tags.map((tag) => <li class="rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-muted">{tag}</li>)}
+    {post.data.tags.map((tag) => (
+      <li>
+        <a href={tagHref(tag)} class="inline-block rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-accent">{tag}</a>
+      </li>
+    ))}
   </ul>
 </article>

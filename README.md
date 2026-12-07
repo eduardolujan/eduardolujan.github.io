@@ -8,7 +8,7 @@ Built with Astro + TypeScript + Tailwind CSS, statically generated and deployed 
 
 - Astro 7 (static output, zero server)
 - Tailwind CSS 3
-- Astro Content Collections (Markdown/MDX) + Shiki highlighting
+- Astro Content Collections (Markdown) + Shiki highlighting
 - `@astrojs/sitemap`, `@astrojs/rss`
 - Mermaid diagrams, loaded on demand only on articles that use them
 - GitHub Actions → GitHub Pages
@@ -23,6 +23,7 @@ npm run dev        # http://localhost:4321
 npm run check      # astro check (types + templates)
 npm run build      # check + production build into dist/
 npm test           # smoke tests against dist/
+npm run prose      # editorial check for stock phrases and rhythm
 ```
 
 ## Structure
@@ -57,7 +58,8 @@ draft: false              # true = never published
 
 3. Use `##` / `###` headings to build the table of contents automatically.
 4. Fence a `mermaid` block for architecture diagrams — it renders client-side, only on that page.
-5. `npm run build && npm test`, commit and push. CI deploys automatically.
+5. `npm run prose` to catch stock phrases and flat rhythm, then `npm run build && npm test`, commit and push. CI deploys automatically.
+6. Tags are free-form strings, but keep them consistent across languages: the filter matches exact strings, and article tags link back to `/blog?tag=…`.
 
 Drafts (`draft: true`) are excluded from production and from RSS. Set `PUBLIC_SHOW_DRAFTS=true`
 with `npm run build` to preview them locally.
@@ -65,8 +67,12 @@ with `npm run build` to preview them locally.
 ## Updating the résumé
 
 - Professional content: `src/data/experience.ts`, `src/data/skills.ts`, `src/data/content.ts`.
-- The printable résumé lives at `/resume` and `/es/resume` (uses the browser's Print → Save as PDF).
-- A downloadable public PDF is intentionally not shipped until a sanitised version is approved.
+- The printable résumé lives at `/resume` and `/es/resume` (browser's Print → Save as PDF).
+- The downloadable ATS-friendly PDF is committed at
+  `public/Eduardo-Lujan-Perez-Software-Architect.pdf` and linked from the résumé page.
+  Regenerate it from `/resume` after content changes, then verify the extracted text: two A4
+  pages, selectable text, correct reading order, no phone or postal address, and the keyword
+  line present.
 
 ## Domain and deployment
 

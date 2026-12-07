@@ -39,6 +39,10 @@ const required = [
   "es/rss.xml",
   "sitemap-index.xml",
   "robots.txt",
+  "llms.txt",
+  "og.image.png",
+  "favicon.png",
+  "Eduardo-Lujan-Perez-Software-Architect.pdf",
 ];
 
 const forbidden = [
@@ -82,6 +86,15 @@ for (const page of pages) {
       target === "/404";
     const asFile = await readFile(join(DIST, target === "/404" ? "404.html" : target)).then(() => true).catch(() => false);
     if (!ok && !asFile) errors.push(`${rel}: broken internal link ${href}`);
+  }
+}
+
+// Text assets can leak template copy just as easily as HTML.
+for (const file of ["llms.txt", "robots.txt", "rss.xml", "es/rss.xml", "sitemap-index.xml"]) {
+  const text = await readFile(join(DIST, file), "utf8").catch(() => "");
+  if (!text) continue;
+  for (const bad of forbidden) {
+    if (text.includes(bad)) errors.push(`${file}: placeholder text "${bad}"`);
   }
 }
 

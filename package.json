@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node scripts/smoke.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "prose": "node scripts/prose-check.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
@@ -29,5 +30,7 @@
     "prettier": "^3.8.3",
     "prettier-plugin-astro": "^1.0.0"
   },
-  "engines": { "node": ">=20.0.0" }
+  "engines": {
+    "node": ">=20.0.0"
+  }
 }

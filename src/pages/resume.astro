@@ -9,15 +9,19 @@ const lang = "en" as const;
 const tr = t(lang);
 ---
 <Page title="Résumé" description={`${SITE.name} — résumé: 16+ years in Java backend architecture, distributed systems and technical leadership.`} lang={lang} path="/resume">
-  <div class="mx-auto max-w-3xl">
+  <div class="resume mx-auto max-w-3xl">
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div>
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">Résumé</p>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">Resume</p>
         <h1 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{SITE.name}</h1>
-        <p class="mt-1 text-sm text-muted">{SITE.role[lang]} · {SITE.location[lang]}</p>
-        <p class="mt-1 font-mono text-xs text-muted">{SITE.email} · {SITE.linkedin.replace("https://www.", "")} · {SITE.github.replace("https://", "")}</p>
+        <p class="mt-1 text-sm text-ink">Software Architect & Technical Leader · Senior Java Backend Engineer</p>
+        <p class="mt-1 font-mono text-xs text-muted">{SITE.location[lang]} · {SITE.email} · {SITE.linkedin.replace("https://www.", "")} · {SITE.github.replace("https://", "")}</p>
+        <p class="mt-2 max-w-2xl font-mono text-[11px] leading-relaxed text-muted">Java · Spring Boot · Apache Kafka · Domain-Driven Design · Event-Driven Architecture · Microservices · Modular Monolith · AWS · Kubernetes · PostgreSQL · Technical Leadership · CI/CD · Fintech</p>
       </div>
-      <button type="button" onclick="window.print()" class="no-print rounded-lg border border-line px-3 py-2 text-xs text-ink transition-colors hover:border-accent hover:text-accent">{tr("common.print")}</button>
+      <div class="no-print flex flex-wrap gap-2">
+        <button type="button" onclick="window.print()" class="rounded-lg border border-line px-3 py-2 text-xs text-ink transition-colors hover:border-accent hover:text-accent">{tr("common.print")}</button>
+        <a href="/Eduardo-Lujan-Perez-Software-Architect.pdf" download class="rounded-lg border border-line px-3 py-2 text-xs text-ink transition-colors hover:border-accent hover:text-accent">{tr("common.downloadCv")}</a>
+      </div>
     </div>
 
     <section class="mt-8 border-t border-line pt-6">
@@ -28,17 +32,17 @@ const tr = t(lang);
     <section class="mt-8 border-t border-line pt-6">
       <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Experience</h2>
       <div class="mt-4 space-y-6">
-        {roles.map((role) => (
+        {roles.map((role, index) => (
           <article class="print-card">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-base font-medium text-ink">{role.company} — <span class="text-muted">{role.title[lang]}</span></h3>
-              <span class="font-mono text-xs text-muted">{role.period}</span>
+              <h3 class="text-base font-medium text-ink">{role.company} | <span class="text-muted">{role.title[lang]}</span></h3>
+              <span class="font-mono text-xs text-muted">{role.period.replace(" — ", " – ")}</span>
             </div>
             <p class="mt-1 text-sm leading-relaxed text-muted">{role.summary[lang]}</p>
             <ul class="mt-2 space-y-1">
-              {role.highlights[lang].slice(0, 3).map((h) => <li class="text-sm leading-relaxed text-muted">• {h}</li>)}
+              {role.highlights[lang].slice(0, index < 3 ? 3 : 1).map((h) => <li class="text-sm leading-relaxed text-muted">• {h}</li>)}
             </ul>
-            <p class="mt-2 font-mono text-[11px] text-muted">{role.stack.join(" · ")}</p>
+            <p class="mt-2 font-mono text-[11px] text-muted">{index < 3 ? role.stack.join(" · ") : role.stack.slice(0, 6).join(" · ")}</p>
           </article>
         ))}
       </div>
@@ -48,7 +52,7 @@ const tr = t(lang);
       <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Technical skills</h2>
       <dl class="mt-4 space-y-2">
         {skillGroups.map((g) => (
-          <div class="grid gap-1 text-sm sm:grid-cols-[180px_1fr]">
+          <div class="grid gap-1 text-sm sm:grid-cols-[180px_1fr] print:grid-cols-1">
             <dt class="text-ink">{g.title[lang]}</dt>
             <dd class="text-muted">{g.items.join(" · ")}</dd>
           </div>
@@ -56,7 +60,7 @@ const tr = t(lang);
       </dl>
     </section>
 
-    <section class="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
+    <section class="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-2 print:grid-cols-1">
       <div>
         <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-accent">Education</h2>
         {profile.education.map((e) => (

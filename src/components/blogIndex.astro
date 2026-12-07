@@ -8,7 +8,8 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const tr = t(lang);
 const posts = await getPosts(lang);
-const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.localeCompare(b));
+const tagCount = (tag: string) => posts.filter((post) => post.data.tags.includes(tag)).length;
 const rssHref = lang === "es" ? "/es/rss.xml" : "/rss.xml";
 ---
 <header class="max-w-2xl">
@@ -36,7 +37,7 @@ const rssHref = lang === "es" ? "/es/rss.xml" : "/rss.xml";
       <div class="flex flex-wrap gap-2" role="group" aria-label={tr("blog.search")}>
         <button type="button" data-tag-filter="all" aria-pressed="true" class="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent">{tr("blog.all")}</button>
         {tags.map((tag) => (
-          <button type="button" data-tag-filter={tag} aria-pressed="false" class="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent">{tag}</button>
+          <button type="button" data-tag-filter={tag} aria-pressed="false" class="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent">{tag} <span class="ml-1 text-[10px] opacity-60">{tagCount(tag)}</span></button>
         ))}
       </div>
     </div>
@@ -68,8 +69,9 @@ const rssHref = lang === "es" ? "/es/rss.xml" : "/rss.xml";
     const q = (input?.value ?? "").toLowerCase().trim();
     let visible = 0;
     for (const card of cards) {
-      const haystack = card.querySelector("article")?.dataset.search ?? "";
-      const tags = (card.querySelector("article")?.dataset.tags ?? "").split(" ");
+      const article = card.querySelector("article");
+      const haystack = article?.dataset.search ?? "";
+      const tags = (article?.dataset.tags ?? "").split("|");
       const matches = (activeTag === "all" || tags.includes(activeTag)) && (!q || haystack.includes(q));
       card.hidden = !matches;
       if (matches) visible += 1;
@@ -78,12 +80,27 @@ const rssHref = lang === "es" ? "/es/rss.xml" : "/rss.xml";
     if (empty) empty.hidden = visible > 0;
   }
 
+  function select(tag: string, sync = false) {
+    activeTag = tag;
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.tagFilter === tag));
+    }
+    apply();
+    if (sync) {
+      const url = new URL(location.href);
+      if (tag === "all") url.searchParams.delete("tag");
+      else url.searchParams.set("tag", tag);
+      history.replaceState(null, "", url);
+    }
+  }
+
+  const initial = new URLSearchParams(location.search).get("tag");
+  if (initial && buttons.some((button) => button.dataset.tagFilter === initial)) {
+    select(initial);
+  }
+
   input?.addEventListener("input", apply);
   for (const button of buttons) {
-    button.addEventListener("click", () => {
-      activeTag = button.dataset.tagFilter ?? "all";
-      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
-      apply();
-    });
+    button.addEventListener("click", () => select(button.dataset.tagFilter ?? "all", true));
   }
 </script>

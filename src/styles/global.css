@@ -97,8 +97,49 @@ a { text-underline-offset: 3px; }
 .prose .mermaid { display: flex; justify-content: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
 
 @media print {
-  body { background: #fff; color: #111; }
-  nav, footer, .no-print { display: none !important; }
-  .print-card { border-color: #ddd !important; break-inside: avoid; }
-  a { color: inherit; text-decoration: none; }
+  @page { size: A4; margin: 10mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 9pt;
+    line-height: 1.32;
+  }
+
+  header, nav, footer, .no-print { display: none !important; }
+
+  main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .resume, .resume * {
+    color: #111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: #d4d4d4 !important;
+  }
+
+  /* ATS-safe: single column, no side-by-side reading order */
+  .resume .grid { display: block !important; }
+  .resume .grid > * + * { margin-top: 0.35rem; }
+  .resume .rounded-xl, .resume .rounded-lg { border-radius: 0 !important; }
+
+  .print-card { break-inside: avoid; page-break-inside: avoid; margin-bottom: 6pt; }
+  .resume section { break-inside: auto; margin-top: 10pt !important; padding-top: 6pt !important; }
+  .resume > div:first-child { margin-bottom: 0 !important; }
+  .resume section > h2 { margin-top: 0 !important; }
+  .resume h1 { font-size: 20pt !important; }
+  .resume h2 { font-size: 9.5pt !important; letter-spacing: 0.08em; border-bottom: 1px solid #d4d4d4; padding-bottom: 2px; margin-top: 11pt; }
+  .resume h3 { font-size: 10pt !important; margin-bottom: 0 !important; }
+  .resume p, .resume li, .resume dd, .resume dt { font-size: 9pt !important; line-height: 1.32 !important; }
+  .resume .space-y-6 > * + * { margin-top: 7pt !important; }
+  .resume .space-y-1 > * + * { margin-top: 1pt !important; }
+  .resume .mt-2 { margin-top: 3pt !important; }
+  .resume .mt-1 { margin-top: 1pt !important; }
+  .resume .mt-3 { margin-top: 4pt !important; }
+
+  a { color: #111 !important; text-decoration: none !important; }
+  a[href^="http"]::after { content: ""; }
 }
