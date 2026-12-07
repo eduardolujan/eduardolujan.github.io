@@ -1,12 +1,13 @@
 ---
 name: secrets-guard
-description: Use before staging, committing or pushing changes, and whenever a file may contain credentials, tokens, keys, passwords, cookies or private configuration. Blocks commits that leak secrets.
+description: Use before staging, committing or pushing changes, and whenever a file may contain credentials, tokens, keys, passwords, cookies, personal data or confidential material. Blocks commits that leak secrets or sensitive information.
 ---
 
-# Secrets guard
+# Secrets and sensitive information guard
 
 A secret that reaches git history is compromised: assume it is already public and must be
-rotated. Prevention at commit time is cheap; removal afterwards is not.
+rotated. Prevention at commit time is cheap; removal afterwards is not. The same applies to
+personal and confidential information, which cannot be "unpublished" once pushed.
 
 ## Before every commit
 
@@ -31,8 +32,32 @@ rotated. Prevention at commit time is cheap; removal afterwards is not.
      '\.env|\.npmrc|\.pypirc|\.netrc|id_(rsa|ed25519|ecdsa)|\.pem$|\.p12$|\.pfx$|\.key$|credentials|kubeconfig|service[-_]?account.*\.json$|\.cookie|auth\.json'
    ```
 
+4. Scan for personal or confidential information:
+
+   ```bash
+   git diff --cached | grep -nEi \
+     '\+[0-9]{2,3}[ -]?[0-9]{3}[ -]?[0-9]{3}[ -]?[0-9]{4}|calle |avenida |street |apartment |passport|national id|date of birth|iban|account number|confidential|internal use only|nda'
+   ```
+
 Any hit is a stop sign. Open the file, decide, and only continue if the value is clearly a
 placeholder (`example`, `changeme`, `<token>`) or a public identifier, never a live secret.
+
+## Sensitive information
+
+Credentials are not the only thing that must never be committed:
+
+- **Personal data**: phone numbers, home address, national ID, passport, date of birth,
+  bank or tax identifiers, medical information, family details.
+- **Private documents**: full CVs, LinkedIn exports, contracts, offer letters, payslips,
+  screenshots or PDFs containing the above.
+- **Confidential material**: employer or client names and code under NDA, internal
+  documents, customer data, unpublished metrics or incidents.
+
+The public ATS résumé PDF in this repo is an approved exception: it contains no phone
+number, no postal address and only the public email. Private material belongs outside the
+repository (for this project, in `~/personal-branding-private/`). If a file mixes public
+and private content, do not stage it: split or sanitise it first, and ask the owner when
+unsure.
 
 ## Hard rules
 
